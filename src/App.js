@@ -1,5 +1,6 @@
-import "./App.css";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import "bootstrap/dist/css/bootstrap.min.css";
+import "./components/shop/shop.css";
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
 import Home from "./components/home";
 import Support from "./components/support";
 import Pd1 from "./components/products-detail/p-d-1";
@@ -13,10 +14,15 @@ import Pd8 from "./components/products-detail/p-d-8";
 import Pd9 from "./components/products-detail/p-d-9";
 import Pd10 from "./components/products-detail/p-d-10";
 
+import Layout from "./components/shop/Layout";
+import Cart from "./components/shop/Cart";
+import { CartProvider } from "./components/shop/CartContext";
+
 function App() {
   return (
-    <Router>
+    <CartProvider><Router>
       <Routes>
+        <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/support" element={<Support />} />
         <Route path="/p-d-1" element={<Pd1 />} />
@@ -29,8 +35,11 @@ function App() {
         <Route path="/p-d-8" element={<Pd8 />} />
         <Route path="/p-d-9" element={<Pd9 />} />
         <Route path="/p-d-10" element={<Pd10 />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="*" element={<section className="shop-section"><h1>Page not found</h1><Link to="/">Return home</Link></section>} />
+        </Route>
       </Routes>
-    </Router>
+    </Router></CartProvider>
   );
 }
 
